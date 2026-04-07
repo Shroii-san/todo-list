@@ -1,0 +1,183 @@
+body {
+  background: #fffffe;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+.todo {
+  height: 100vh;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+
+.todo-container {
+  display: flex;
+  flex-direction: column; /* Menyusun konten ke bawah */
+  align-items: center; /* Membuat semua isi form ke tengah horizontal */
+  gap: 15px; /* Memberi jarak antar input agar tidak menempel */
+  width: 300px; /* Lebar manual yang kamu inginkan */
+  margin: 0 auto;
+  width: 600px;
+  max-width: 100%;
+  background: #f2f2f2;
+  margin: 15px;
+  padding: 12px;
+}
+
+#todoInput {
+  font-size: 16px;
+  padding: 12px;
+  width: 400px;
+  max-width: 100%;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #090c32;
+  border-radius: 4px;
+  box-sizing: border-box;
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 13px 27px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  transition: outline 0.3s ease;
+}
+
+#todoInput:focus {
+  outline: 1px solid #0093c5;
+  border: none;
+}
+
+#addBtn {
+  border: none;
+  border-radius: 4px;
+  background: #3da9fc;
+  color: #fff;
+  cursor: pointer;
+  padding: 12px;
+  margin: 6px;
+  box-shadow:
+    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  transition: background 0.4s;
+  transition: box-shadow 0.3s;
+}
+
+#addBtn:hover {
+  background: #2b80c0;
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 14px 28px,
+    rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+#filterButtons {
+  display: flex;
+  gap: 10px;
+  width: 300px;
+  margin: 12px auto;
+}
+
+#filterButtons button {
+  flex: 1;
+  border: none;
+  border-radius: 4px;
+  background: #3da9fc;
+  color: #fff;
+  cursor: pointer;
+  padding: 6px;
+  box-shadow:
+    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  transition: background 0.4s;
+  transition: box-shadow 0.3s;
+}
+
+#filterButtons button:hover {
+  background: #2b80c0;
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 14px 28px,
+    rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+#todoList {
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #fffffe;
+  margin: 12px 0;
+  border-radius: 6px;
+  width: 450px;
+  max-width: 100%;
+  animation: slideIn 0.4s ease-out forwards;
+  transition:
+    background 0.4s ease,
+    opacity 0.4s ease,
+    transform 0.2s ease;
+}
+
+.action {
+  display: flex;
+  gap: 15px;
+}
+
+.doneBtn,
+.delBtn {
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow:
+    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  transition: box-shadow 0.3s;
+  transition: all 0.2s ease-in-out;
+}
+
+.doneBtn:hover,
+.delBtn:hover {
+  box-shadow:
+    rgba(0, 0, 0, 0.25) 0px 14px 28px,
+    rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+.doneBtn:hover {
+  background-color: #2ecc71;
+  transform: translateY(-2px);
+}
+
+.delBtn:hover {
+  background-color: #e74c3c;
+  transform: translateY(-2px);
+}
+
+.doneBtn:active,
+.delBtn:active {
+  transform: translateY(0);
+}
+li.done {
+  background: #d4edda;
+  opacity: 0.6;
+  text-decoration: line-through;
+  transform: scale(0.98);
+}
+
+li span {
+  transition: color 0.4s ease;
+}
+
+li.done span {
+  color: #7f8c8d;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px); /* Muncul dari arah kiri */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0); /* Berhenti di posisi asli */
+  }
+}

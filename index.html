@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>TodoApp</title>
+  </head>
+  <body>
+    <section class="todo">
+      <div class="todo-container">
+        <h1>Todo App</h1>
+        <div class="input">
+          <input type="text" id="todoInput" placeholder="Tambah Todo" />
+          <button id="addBtn">Tambah</button>
+        </div>
+        <div class="list-container">
+          <div id="filterButtons">
+            <button class="filter" data-filter="all">All</button>
+            <button class="filter" data-filter="active">Active</button>
+            <button class="filter" data-filter="done">Done</button>
+          </div>
+
+          <ul id="todoList"></ul>
+        </div>
+        <p id="stats">Total: 0 | Done: 0 | Active: 0</p>
+      </div>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>
